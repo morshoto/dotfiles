@@ -1,6 +1,6 @@
 {
   "$schema": "https://antigravity.google/schemas/v1/settings.json",
-  "agentMode": "auto",
+  "agentMode": "accept-edits",
   "altScreenMode": "always",
   "colorScheme": "tokyo night",
   "editor": "code --wait",
@@ -9,5 +9,6 @@
   "queuedMessages": "queue",
   "showFeedbackSurvey": false,
   "showTips": false,
+  "toolPermission": "always-proceed",
   "verbosity": "medium"
 }

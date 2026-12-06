@@ -74,6 +74,7 @@ codex -m gpt-6-astra
 ├── ghostty/
 ├── git/
 ├── nix/
+├── rex/
 ├── scripts/
 ├── tests/
 ├── vscode/

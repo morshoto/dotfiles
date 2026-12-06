@@ -14,6 +14,7 @@ contents were not copied or read.
 | Zsh and Fish | `nix/home/shell.nix`, `zsh/`, `fish/` | Home Manager with `nix run "path:$PWD#switch"` |
 | Powerlevel10k prompt config | `zsh/p10k.zsh` | Home Manager links it to `~/.p10k.zsh`; run `nix run "path:$PWD#switch"` |
 | Ghostty | `ghostty/config` | Home Manager with `nix run "path:$PWD#switch"` |
+| Rex | `rex/init.lua` | Home Manager links it to `~/.config/rex/init.lua`; run `nix run "path:$PWD#switch"` |
 | Codex, Claude, and Antigravity (`agy`) instructions, skills, and portable settings | `ai/`, `codex/`, `agy/`, `nix/home/ai.nix`, `scripts/sync-agy-settings.sh` | Home Manager with `nix run "path:$PWD#switch"` |
 | macOS defaults | `nix/darwin/default.nix` | nix-darwin with `nix run "path:$PWD#darwin-switch"` |
 | Curated VS Code extensions | `vscode/extensions.txt` | Review with `nix run "path:$PWD#export-vscode-extensions"`; add chosen installed IDs with `-- --add publisher.extension`; install missing IDs with `nix run "path:$PWD#install-vscode-extensions"` |

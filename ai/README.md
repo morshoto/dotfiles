@@ -10,7 +10,7 @@ Manager links it to `~/.codex/AGENTS.md` and `~/.gemini/config/AGENTS.md`, and
 
 Tool-specific configuration stays in its own directory. Codex-specific defaults
 and rules live under `codex/`; Antigravity CLI (`agy`) portable settings live
-under `agy/`; Claude-only configuration can be added under `claude/` without
+under `config/agy/`; Claude-only configuration can be added under `claude/` without
 changing the shared sources.
 
 Authentication, session state, and other private configuration remain local

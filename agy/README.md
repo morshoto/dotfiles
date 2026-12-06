@@ -5,7 +5,7 @@ machine-local runtime state:
 
 | File | Owner and purpose |
 | --- | --- |
-| `agy/settings.json` | Tracked source for reviewed, portable CLI preferences (theme, editor, notifications, agent mode, rendering, and TUI noise preferences). |
+| `agy/settings.json` | Tracked source for reviewed, portable CLI preferences (theme, editor, notifications, agent mode, tool permissions, rendering, and TUI noise preferences). |
 | `~/.gemini/antigravity-cli/portable.settings.json` | Home Manager out-of-store link to `agy/settings.json`, usable directly with `agy --settings`. |
 | `~/.gemini/antigravity-cli/settings.json` | Writable (`0600`) machine-local settings file. Home Manager merges `agy/settings.json` into it on `switch` while preserving runtime and host-local keys (`trustedWorkspaces`, `model`, `gcp`, `customModelsConfig`, `permissions`). |
 | `~/.gemini/config/skills` | Home Manager out-of-store link to `ai/skills`, shared with Codex and Claude Code. |
@@ -55,14 +55,14 @@ agy --settings ~/.gemini/antigravity-cli/portable.settings.json
 
 - `colorScheme: "tokyo night"` and `altScreenMode: "always"` match `ghostty/config` (`theme = tokyonight`).
 - `editor: "code --wait"` matches `zsh/environment.zsh` and `nix/home/git.nix`.
-- `agentMode: "auto"` aligns with autonomous Codex and Claude Code workflows while keeping interactive guardrails for irreversible actions.
+- `agentMode: "accept-edits"` and `toolPermission: "always-proceed"` auto-approve workspace edits and tool calls without prompting (explicit `ask`/`deny` rules in local `permissions` still apply), matching the non-interactive Codex setup (`approval_policy = "never"`).
 - `notifications: true`, `queuedMessages: "queue"`, `verbosity: "medium"`, and `pickerGrouping: "grouped"` match Codex turn notifications, queue mode, command visibility, and multi-repository usage.
 - `showTips: false` and `showFeedbackSurvey: false` keep the TUI concise.
 
 Because `agy` atomically rewrites `~/.gemini/antigravity-cli/settings.json` with
 mode `0600` on startup and `/config` changes, Home Manager merges portable keys
 via `scripts/sync-agy-settings.sh` instead of symlinking `settings.json`
-directly. Machine-local `permissions` or `toolPermission` adjustments (for
-example, when macOS `sandbox-exec` interacts with a Nix-managed login shell) can
-live in `~/.gemini/antigravity-cli/settings.json` without being overwritten on
+directly. Machine-local `permissions` rules (explicit `allow`, `ask`, or `deny`
+rules, where `ask`/`deny` still take precedence over `always-proceed`) can live
+in `~/.gemini/antigravity-cli/settings.json` without being overwritten on
 future switches.

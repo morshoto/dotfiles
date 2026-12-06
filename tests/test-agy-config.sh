@@ -39,6 +39,7 @@ nix eval --impure --raw --expr '
       "queuedMessages"
       "showFeedbackSurvey"
       "showTips"
+      "toolPermission"
       "verbosity"
     ];
     actualTopLevel = builtins.sort builtins.lessThan (builtins.attrNames config);
@@ -90,12 +91,16 @@ target="$test_home/.gemini/antigravity-cli/settings.json"
 "$sync_script" "$jq_bin" "$portable_settings" "$target"
 [[ -f "$target" && ! -L "$target" ]] || fail "sync creates a regular writable settings.json"
 [[ "$(file_mode "$target")" == "600" ]] || fail "settings.json has 0600 permissions"
+[[ "$("$jq_bin" -r '.agentMode' "$target")" == "accept-edits" ]] \
+  || fail "fresh sync applies agentMode"
 [[ "$("$jq_bin" -r '.colorScheme' "$target")" == "tokyo night" ]] \
   || fail "fresh sync applies colorScheme"
 [[ "$("$jq_bin" -r '.editor' "$target")" == "code --wait" ]] \
   || fail "fresh sync applies editor"
 [[ "$("$jq_bin" -r '.notifications' "$target")" == "true" ]] \
   || fail "fresh sync applies notifications"
+[[ "$("$jq_bin" -r '.toolPermission' "$target")" == "always-proceed" ]] \
+  || fail "fresh sync applies toolPermission"
 
 # 2. Existing machine-local state is preserved while portable keys are updated.
 cat >"$target" <<'JSON'
@@ -109,6 +114,7 @@ cat >"$target" <<'JSON'
   "permissions": {
     "allow": ["command(git status)"]
   },
+  "toolPermission": "request-review",
   "trustedWorkspaces": ["/tmp/example-workspace"]
 }
 JSON
@@ -118,6 +124,10 @@ chmod 600 "$target"
 [[ "$(file_mode "$target")" == "600" ]] || fail "merged settings.json keeps 0600 permissions"
 [[ "$("$jq_bin" -r '.colorScheme' "$target")" == "tokyo night" ]] \
   || fail "sync updates portable keys"
+[[ "$("$jq_bin" -r '.agentMode' "$target")" == "accept-edits" ]] \
+  || fail "sync updates agentMode"
+[[ "$("$jq_bin" -r '.toolPermission' "$target")" == "always-proceed" ]] \
+  || fail "sync updates toolPermission"
 [[ "$("$jq_bin" -r '.model' "$target")" == "Gemini 4 Neon (High)" ]] \
   || fail "sync preserves selected model"
 [[ "$("$jq_bin" -r '.gcp.project' "$target")" == "example-project" ]] \

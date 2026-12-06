@@ -7,8 +7,8 @@ This repo now manages:
 
 - CLI packages via Home Manager and a compatibility bundle
 - Development-only build tooling via `nix develop`
-- Git and shell settings
-- Codex / Claude skills via repo-backed symlinks
+- Git and shell settings (including declarative `$HOME/.local/bin` PATH)
+- Codex / Claude / Antigravity (`agy`) skills, shared instructions, and portable settings
 
 ## Common commands
 
@@ -58,6 +58,7 @@ codex -m gpt-6-astra
 .
 ├── .github/
 ├── .codex/
+├── agy/
 ├── ai/
 │   └── skills/
 ├── codex/
@@ -83,13 +84,19 @@ codex -m gpt-6-astra
   `nix/hosts/<name>.nix`, with local overrides in ignored `nix/local.nix`.
 - Flake commands use `path:$PWD` from the repo root so Nix evaluates the live
   working tree instead of the Git snapshot.
-- Shared skills live in `ai/skills` and are linked to both `~/.codex/skills` and
-  `~/.claude/skills` using out-of-store symlinks, so edits here apply directly
-  after `nix run "path:$PWD#switch"`.
-- Codex-specific instructions and rules remain under `codex/`; private
+- Shared skills live in `ai/skills` and are linked to `~/.codex/skills`,
+  `~/.claude/skills`, and `~/.gemini/config/skills` using out-of-store symlinks,
+  so edits here apply directly after `nix run "path:$PWD#switch"`.
+- Shared global instructions live in `ai/AGENTS.md` and are linked to
+  `~/.codex/AGENTS.md` and `~/.gemini/config/AGENTS.md` (`codex/AGENTS.md`
+  points to `../ai/AGENTS.md`).
+- Codex-specific settings and rules remain under `codex/`; private
   authentication and session data stay outside the repository.
 - Portable Codex defaults live in `codex/portable.config.toml`; see
   [Codex configuration](codex/README.md) for applying and editing them.
+- Portable Antigravity CLI (`agy`) preferences live in `agy/settings.json` and
+  are merged into `~/.gemini/antigravity-cli/settings.json` on `switch`; see
+  [Antigravity CLI configuration](agy/README.md) for details.
 - `dotfiles-pkg` remains available for `nix profile` compatibility, but
   `home.packages` is the primary source of truth.
 

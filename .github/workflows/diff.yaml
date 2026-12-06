@@ -6,6 +6,7 @@ on:
       - flake.lock
       - flake.nix
       - nix/**
+      - agy/**
       - codex/**
       - ai/**
       - ghostty/**
@@ -48,6 +49,7 @@ jobs:
               flake.lock \
               flake.nix \
               nix \
+              agy \
               codex \
               ai \
               ghostty \

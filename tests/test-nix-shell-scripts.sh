@@ -35,7 +35,8 @@ for file in \
   scripts/nix-format-check.sh \
   scripts/pg-config.sh \
   scripts/repository-tests.sh \
-  scripts/shell-syntax-check.sh; do
+  scripts/shell-syntax-check.sh \
+  scripts/sync-agy-settings.sh; do
   [[ -f "$repo_root/$file" ]] || fail "shell implementation lives in $file"
 done
 
@@ -63,9 +64,10 @@ done < <(find "$repo_root" -type f -name '*.nix' -print)
 test_home="$(mktemp -d)"
 trap 'rm -rf "$test_home"' EXIT
 mock_bin="$test_home/bin"
-mkdir -p "$mock_bin" "$test_home/.codex" "$test_home/.claude" "$test_home/old-skills"
+mkdir -p "$mock_bin" "$test_home/.codex" "$test_home/.claude" "$test_home/.gemini/config" "$test_home/old-skills"
 ln -s "$test_home/old-skills" "$test_home/.codex/skills"
 ln -s "$test_home/old-skills" "$test_home/.claude/skills"
+ln -s "$test_home/old-skills" "$test_home/.gemini/config/skills"
 printf 'keep existing backup\n' > "$test_home/.codex/skills.hm-backup"
 cat > "$mock_bin/home-manager" <<'MOCK'
 #!/usr/bin/env bash
@@ -119,6 +121,8 @@ HOME="$test_home" "$test_home/switch" --show-trace > "$test_home/switch-output" 
   || fail "existing Codex skills directory symlink is preserved without clobbering a backup"
 [[ -L "$test_home/.claude/skills.hm-backup" ]] \
   || fail "existing Claude skills directory symlink is preserved"
+[[ -L "$test_home/.gemini/config/skills.hm-backup" ]] \
+  || fail "existing Antigravity skills directory symlink is preserved"
 [[ -d "$test_home/old-skills" ]] \
   || fail "backing up directory symlinks preserves their shared target"
 [[ "$(cat "$test_home/.codex/skills.hm-backup")" == 'keep existing backup' ]] \
@@ -131,6 +135,7 @@ grep -Fqx '[+] Home Manager switch' "$test_home/switch-output" \
   || fail "switch prints a Docker-style heading"
 assert_switch_status '~/.codex/skills' 'Backed up to ~/.codex/skills.hm-backup.1'
 assert_switch_status '~/.claude/skills' 'Backed up to ~/.claude/skills.hm-backup'
+assert_switch_status '~/.gemini/config/skills' 'Backed up to ~/.gemini/config/skills.hm-backup'
 assert_switch_progress '~/.p10k.zsh' 'Backing up to ~/.p10k.zsh.hm-backup'
 assert_switch_progress 'Check managed files' 'Starting'
 assert_switch_progress 'Check link targets' 'Starting'

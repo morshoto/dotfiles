@@ -25,6 +25,8 @@ for file in environment aliases keybindings completion integrations extra local 
   previous_line="$line"
 done
 
+grep -Fq 'home.sessionPath = [ "$HOME/.local/bin" ];' "$shell_config" \
+  || fail "Home Manager configures declarative ~/.local/bin PATH"
 grep -Fq 'initContent = builtins.readFile ../../zsh/init.zsh;' "$shell_config" \
   || fail "Home Manager reads init content from a Zsh file"
 grep -Fq 'programs.zsh = {' "$shell_config" \
@@ -72,6 +74,10 @@ source "$HOME/.config/zsh/init.zsh"
 
 [[ "$EDITOR" == 'code --wait' ]]
 [[ "$LANG" == 'ja_JP.UTF-8' ]]
+[[ ":$PATH:" == *":$HOME/.local/bin:"* ]]
+path_before="$PATH"
+source "$HOME/.config/zsh/environment.zsh"
+[[ "$PATH" == "$path_before" ]]
 for alias_name in ll gs gc gp python python3 k tf; do
   alias "$alias_name" >/dev/null
 done
@@ -119,5 +125,10 @@ grep -Fq '.p10k.zsh' "$repo_root/zsh/README.md" \
   || fail "zsh README documents host-owned Powerlevel10k settings"
 grep -Fq 'home-manager switch' "$repo_root/zsh/README.md" \
   || fail "zsh README explains when edits take effect"
+
+[[ -f "$repo_root/fish/conf.d/local-bin.fish" ]] \
+  || fail "Fish declaratively configures ~/.local/bin PATH"
+grep -Fq '$HOME/.local/bin' "$repo_root/fish/conf.d/local-bin.fish" \
+  || fail "Fish local-bin config adds ~/.local/bin to PATH"
 
 printf 'ok: zsh config tests\n'

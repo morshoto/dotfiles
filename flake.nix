@@ -120,6 +120,7 @@
         nativeBuildInputs = with primaryPkgs; [
           bash
           git
+          jq
           nix
           zsh
         ];

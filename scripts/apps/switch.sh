@@ -60,6 +60,7 @@ activation_phase_label() {
     linkGeneration) printf 'Link generation' ;;
     onFilesChange) printf 'Run file change hooks' ;;
     setupLaunchAgents) printf 'Set up launch agents' ;;
+    syncAgySettings) printf 'Sync Antigravity CLI settings' ;;
     *) printf '%s' "$1" ;;
   esac
 }
@@ -119,6 +120,7 @@ trap 'rm -f "$activation_log" "$activation_stream"' EXIT
 printf '[+] Home Manager switch\n'
 backup_directory_symlink ".codex/skills"
 backup_directory_symlink ".claude/skills"
+backup_directory_symlink ".gemini/config/skills"
 
 tee "$activation_log" < "$activation_stream" | render_activation_log &
 activation_stream_pid=$!

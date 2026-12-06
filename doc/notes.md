@@ -6,8 +6,13 @@
 - This repo reads machine-specific values from `nix/hosts/apple-silicon.nix`.
 - Home Manager and nix-darwin currently expose only the `apple-silicon` host.
 - `dotfilesDir` in the host definition is the source of truth for out-of-store
-  symlinks to `ai/skills`, `fish`, and `zsh`; the shared skills are linked to
-  both Codex and Claude Code home directories.
+  symlinks to `ai/skills`, `ai/AGENTS.md`, `agy/settings.json`, `fish`, and
+  `zsh`; shared skills are linked to Codex, Claude Code, and Antigravity
+  (`~/.gemini/config/skills`), and shared instructions are linked to Codex and
+  Antigravity (`~/.gemini/config/AGENTS.md`).
+- `$HOME/.local/bin` is added declaratively via Home Manager `home.sessionPath`,
+  `zsh/environment.zsh`, and `fish/conf.d/local-bin.fish` for locally installed
+  tools such as `agy`.
 - `home.packages` is the canonical CLI package list. The `dotfiles-pkg` flake
   package is retained as a compatibility bundle for `nix profile` workflows.
 - nix-darwin exposes `darwinConfigurations.apple-silicon` for system settings.

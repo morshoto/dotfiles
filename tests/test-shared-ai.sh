@@ -16,10 +16,23 @@ grep -Fq '".codex/skills"' "$repo_root/nix/home/ai.nix" \
   || fail "Home Manager links Codex skills"
 grep -Fq '".claude/skills"' "$repo_root/nix/home/ai.nix" \
   || fail "Home Manager links Claude skills"
+grep -Fq '".gemini/config/skills"' "$repo_root/nix/home/ai.nix" \
+  || fail "Home Manager links Antigravity skills"
 grep -Fq '"${dotfilesDir}/ai/skills"' "$repo_root/nix/home/ai.nix" \
-  || fail "both tool links use the neutral source"
+  || fail "all tool skill links use the neutral source"
 
-[[ -f "$repo_root/codex/AGENTS.md" ]] || fail "Codex-specific instructions remain"
+[[ -f "$repo_root/ai/AGENTS.md" ]] || fail "shared AI instructions have a neutral source"
+[[ -f "$repo_root/codex/AGENTS.md" ]] || fail "Codex instructions path remains"
+[[ -L "$repo_root/codex/AGENTS.md" ]] || fail "Codex instructions symlink to shared source"
+[[ "$(readlink "$repo_root/codex/AGENTS.md")" == "../ai/AGENTS.md" ]] \
+  || fail "Codex instructions share the neutral AGENTS.md source"
+grep -Fq '".codex/AGENTS.md"' "$repo_root/nix/home/ai.nix" \
+  || fail "Home Manager links Codex instructions"
+grep -Fq '".gemini/config/AGENTS.md"' "$repo_root/nix/home/ai.nix" \
+  || fail "Home Manager links Antigravity instructions"
+grep -Fq '"${dotfilesDir}/ai/AGENTS.md"' "$repo_root/nix/home/ai.nix" \
+  || fail "instruction links use the neutral source"
+
 [[ -f "$repo_root/codex/rules/README.md" ]] || fail "Codex-specific rules remain"
 [[ -f "$repo_root/ai/README.md" ]] || fail "shared AI layout is documented"
 

@@ -36,8 +36,9 @@ nix run "path:$PWD#switch"
 This runs Home Manager for the current user and applies:
 
 - CLI packages from `home.packages`
-- Git and shell settings
-- repo-backed symlinks for the shared Codex and Claude skills
+- Git and shell settings (including `$HOME/.local/bin` on `PATH`)
+- repo-backed symlinks for shared Codex, Claude, and Antigravity (`agy`) skills and instructions
+- portable Antigravity CLI (`agy`) settings merged into `~/.gemini/antigravity-cli/settings.json`
 
 ## Apply macOS system configuration
 

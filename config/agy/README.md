@@ -5,9 +5,9 @@ machine-local runtime state:
 
 | File | Owner and purpose |
 | --- | --- |
-| `agy/settings.json` | Tracked source for reviewed, portable CLI preferences (theme, editor, notifications, agent mode, tool permissions, rendering, and TUI noise preferences). |
-| `~/.gemini/antigravity-cli/portable.settings.json` | Home Manager out-of-store link to `agy/settings.json`, usable directly with `agy --settings`. |
-| `~/.gemini/antigravity-cli/settings.json` | Writable (`0600`) machine-local settings file. Home Manager merges `agy/settings.json` into it on `switch` while preserving runtime and host-local keys (`trustedWorkspaces`, `model`, `gcp`, `customModelsConfig`, `permissions`). |
+| `config/agy/settings.json` | Tracked source for reviewed, portable CLI preferences (theme, editor, notifications, agent mode, tool permissions, rendering, and TUI noise preferences). |
+| `~/.gemini/antigravity-cli/portable.settings.json` | Home Manager out-of-store link to `config/agy/settings.json`, usable directly with `agy --settings`. |
+| `~/.gemini/antigravity-cli/settings.json` | Writable (`0600`) machine-local settings file. Home Manager merges `config/agy/settings.json` into it on `switch` while preserving runtime and host-local keys (`trustedWorkspaces`, `model`, `gcp`, `customModelsConfig`, `permissions`). |
 | `~/.gemini/config/skills` | Home Manager out-of-store link to `ai/skills`, shared with Codex and Claude Code. |
 | `~/.gemini/config/AGENTS.md` | Home Manager out-of-store link to `ai/AGENTS.md`, shared with Codex (`~/.codex/AGENTS.md`). |
 
@@ -51,7 +51,7 @@ agy --settings ~/.gemini/antigravity-cli/portable.settings.json
 
 ## Personalization mapping
 
-`agy/settings.json` mirrors preferences from the rest of this dotfiles setup:
+`config/agy/settings.json` mirrors preferences from the rest of this dotfiles setup:
 
 - `colorScheme: "tokyo night"` and `altScreenMode: "always"` match `config/ghostty/config` (`theme = tokyonight`).
 - `editor: "code --wait"` matches `zsh/environment.zsh` and `nix/home/git.nix`.

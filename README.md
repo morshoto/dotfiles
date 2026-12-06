@@ -105,9 +105,9 @@ codex -m gpt-6-astra
   authentication and session data stay outside the repository.
 - Portable Codex defaults live in `codex/portable.config.toml`; see
   [Codex configuration](codex/README.md) for applying and editing them.
-- Portable Antigravity CLI (`agy`) preferences live in `agy/settings.json` and
+- Portable Antigravity CLI (`agy`) preferences live in `config/agy/settings.json` and
   are merged into `~/.gemini/antigravity-cli/settings.json` on `switch`; see
-  [Antigravity CLI configuration](agy/README.md) for details.
+  [Antigravity CLI configuration](config/agy/README.md) for details.
 - Rex server-side Lua bindings live in `config/rex/init.lua` and declarative macOS
   client appearance lives in `config/rex/appearance.json` and
   `config/rex/themes/TokyoNight-Ghostty`; see [Rex configuration](config/rex/README.md) for

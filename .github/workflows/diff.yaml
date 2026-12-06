@@ -6,7 +6,7 @@ on:
       - flake.lock
       - flake.nix
       - nix/**
-      - agy/**
+      - config/agy/**
       - codex/**
       - ai/**
       - config/ghostty/**

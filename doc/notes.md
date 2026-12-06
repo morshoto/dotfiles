@@ -6,7 +6,7 @@
 - This repo reads machine-specific values from `nix/hosts/apple-silicon.nix`.
 - Home Manager and nix-darwin currently expose only the `apple-silicon` host.
 - `dotfilesDir` in the host definition is the source of truth for out-of-store
-  symlinks to `ai/skills`, `ai/AGENTS.md`, `agy/settings.json`, `fish`, and
+  symlinks to `ai/skills`, `ai/AGENTS.md`, `config/agy/settings.json`, `fish`, and
   `zsh`; shared skills are linked to Codex, Claude Code, and Antigravity
   (`~/.gemini/config/skills`), and shared instructions are linked to Codex and
   Antigravity (`~/.gemini/config/AGENTS.md`).

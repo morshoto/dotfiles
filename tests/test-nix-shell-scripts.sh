@@ -32,17 +32,19 @@ for file in \
   scripts/apps/help.sh \
   scripts/apps/install-vscode-extensions.sh \
   scripts/apps/switch.sh \
+  scripts/apps/sync-rex-appearance.sh \
   scripts/apps/update.sh \
   scripts/install-agent-browser.sh \
   scripts/nix-format-check.sh \
   scripts/pg-config.sh \
   scripts/repository-tests.sh \
   scripts/shell-syntax-check.sh \
-  scripts/sync-agy-settings.sh; do
+  scripts/sync-agy-settings.sh \
+  scripts/sync-rex-appearance.sh; do
   [[ -f "$repo_root/$file" ]] || fail "shell implementation lives in $file"
 done
 
-for script in build check darwin-switch export-vscode-extensions fmt help install-vscode-extensions switch update; do
+for script in build check darwin-switch export-vscode-extensions fmt help install-vscode-extensions switch sync-rex-appearance update; do
   grep -Fq "mkScript \"$script\" ../scripts/apps/$script.sh" "$repo_root/nix/apps.nix" \
     || fail "Nix app reads scripts/apps/$script.sh"
 done

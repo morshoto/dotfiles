@@ -45,6 +45,7 @@ let
       golangci-lint
       graphviz
       jdk17
+      jetbrains-mono
       kubectl
       lazygit
       lftp

@@ -19,6 +19,7 @@ let
     help = "List available Nix flake commands";
     install-vscode-extensions = "Install missing VS Code extensions from the manifest";
     switch = "Apply the Home Manager configuration for this repo";
+    sync-rex-appearance = "Sync declarative Rex appearance settings to a connected macOS client";
     update = "Update flake inputs, show revisions, and apply the Home Manager configuration";
   };
   commandNames = builtins.attrNames appDescriptions;
@@ -113,6 +114,16 @@ in
       }
     );
     meta.description = appDescriptions.switch;
+  };
+
+  sync-rex-appearance = {
+    type = "app";
+    program = toString (
+      mkScript "sync-rex-appearance" ../scripts/apps/sync-rex-appearance.sh {
+        JQ_BIN = "${pkgs.jq}/bin/jq";
+      }
+    );
+    meta.description = appDescriptions."sync-rex-appearance";
   };
 
   darwin-switch = {

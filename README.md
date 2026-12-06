@@ -46,6 +46,9 @@ nix run "path:$PWD#export-vscode-extensions"
 # Install manifest extensions on a Mac with VS Code
 nix run "path:$PWD#install-vscode-extensions"
 
+# Sync declarative Rex appearance settings to a connected macOS Rex client
+nix run "path:$PWD#sync-rex-appearance"
+
 # Alternative profile install (use instead of Home Manager)
 nix profile install "path:$PWD#dotfiles-pkg"
 ```
@@ -105,6 +108,10 @@ codex -m gpt-6-astra
 - Portable Antigravity CLI (`agy`) preferences live in `agy/settings.json` and
   are merged into `~/.gemini/antigravity-cli/settings.json` on `switch`; see
   [Antigravity CLI configuration](agy/README.md) for details.
+- Rex server-side Lua bindings live in `rex/init.lua` and declarative macOS
+  client appearance lives in `rex/appearance.json` and
+  `rex/themes/TokyoNight-Ghostty`; see [Rex configuration](rex/README.md) for
+  details and the Remote Control requirement.
 - `dotfiles-pkg` remains available for `nix profile` compatibility, but
   `home.packages` is the primary source of truth.
 - VS Code extension IDs are curated in `vscode/extensions.txt`; export lists

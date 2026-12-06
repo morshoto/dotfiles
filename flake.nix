@@ -116,6 +116,16 @@
         src = ./.;
       } (builtins.readFile ./scripts/shell-syntax-check.sh);
 
+      homeOutputs = homeConfigurations // {
+        default = homeConfigurations.${hostName};
+      };
+
+      baseChecks = {
+        home-manager-build = homeConfigurations.${hostName}.activationPackage;
+        nix-format = nixFormatCheck;
+        shell-syntax = shellSyntaxCheck;
+      };
+
       repositoryTests = primaryPkgs.runCommand "repository-tests" {
         nativeBuildInputs = with primaryPkgs; [
           bash
@@ -125,6 +135,15 @@
           zsh
         ];
         src = ./.;
+        DOTFILES_IN_NIX_SANDBOX = "1";
+        DOTFILES_HOME_HOSTS_JSON = builtins.toJSON (builtins.attrNames homeOutputs);
+        DOTFILES_APPLE_HOME_SYSTEM = homeConfigurations.apple-silicon.pkgs.stdenv.hostPlatform.system;
+        DOTFILES_ACTIVATION_DRV_PATH = builtins.unsafeDiscardStringContext homeOutputs.default.activationPackage.drvPath;
+        DOTFILES_DARWIN_HOSTS_JSON = builtins.toJSON (builtins.attrNames darwinConfigurations);
+        DOTFILES_APPLE_DARWIN_SYSTEM = darwinConfigurations.apple-silicon.pkgs.stdenv.hostPlatform.system;
+        DOTFILES_FLAKE_CHECKS_JSON = builtins.toJSON (
+          builtins.attrNames (baseChecks // { repository-tests = null; })
+        );
       } (builtins.readFile ./scripts/repository-tests.sh);
     in
     assert _validateHost == null;
@@ -140,16 +159,11 @@
 
       apps.${primaryHost.system} = apps;
 
-      checks.${primaryHost.system} = {
-        home-manager-build = homeConfigurations.${hostName}.activationPackage;
-        nix-format = nixFormatCheck;
-        shell-syntax = shellSyntaxCheck;
+      checks.${primaryHost.system} = baseChecks // {
         repository-tests = repositoryTests;
       };
 
-      homeConfigurations = homeConfigurations // {
-        default = homeConfigurations.${hostName};
-      };
+      homeConfigurations = homeOutputs;
 
       inherit darwinConfigurations;
     };

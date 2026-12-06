@@ -51,7 +51,7 @@ grep -Fq 'username' "$repo_root/doc/nix-install.md" \
   || fail "install docs explain local user overrides"
 
 layout="$(sed -n '/^## Layout$/,/^## Notes$/p' "$repo_root/README.md")"
-for entry in ai codex doc fish git ghostty nix scripts tests zsh; do
+for entry in agy ai codex doc fish git ghostty nix scripts tests zsh; do
   grep -Fq "├── $entry/" <<<"$layout" \
     || fail "README layout includes $entry"
 done
@@ -64,6 +64,8 @@ grep -Fq 'ai/skills' "$repo_root/README.md" \
   || fail "README explains the shared skill source"
 grep -Fq '~/.claude/skills' "$repo_root/README.md" \
   || fail "README explains the Claude skill link"
+grep -Fq '~/.gemini/config/skills' "$repo_root/README.md" \
+  || fail "README explains the Antigravity skill link"
 
 inventory="$repo_root/doc/settings-inventory.md"
 [[ -f "$inventory" ]] || fail "settings inventory exists"
@@ -78,6 +80,7 @@ grep -Fq '## Candidate decisions' "$inventory" \
 
 for decision in \
   '| Powerlevel10k | Include |' \
+  '| Antigravity CLI (`agy`) | Include |' \
   '| GitHub CLI (`gh`) | Defer |' \
   '| VS Code settings and keybindings | Defer |' \
   '| Additional macOS defaults | Defer |'; do

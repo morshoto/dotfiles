@@ -7,7 +7,7 @@ Manager's startup content.
 | Concern | File |
 | --- | --- |
 | Startup file loading | `init.zsh` |
-| Environment defaults | `environment.zsh` |
+| Environment defaults and `$HOME/.local/bin` PATH | `environment.zsh` |
 | Aliases | `aliases.zsh` |
 | Key bindings | `keybindings.zsh` |
 | Completion and fzf matching | `completion.zsh` |

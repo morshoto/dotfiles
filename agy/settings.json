@@ -1,0 +1,13 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/settings.json",
+  "agentMode": "auto",
+  "altScreenMode": "always",
+  "colorScheme": "tokyo night",
+  "editor": "code --wait",
+  "notifications": true,
+  "pickerGrouping": "grouped",
+  "queuedMessages": "queue",
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "verbosity": "medium"
+}

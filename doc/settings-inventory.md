@@ -14,7 +14,7 @@ contents were not copied or read.
 | Zsh and Fish | `nix/home/shell.nix`, `zsh/`, `fish/` | Home Manager with `nix run "path:$PWD#switch"` |
 | Powerlevel10k prompt config | `zsh/p10k.zsh` | Home Manager links it to `~/.p10k.zsh`; run `nix run "path:$PWD#switch"` |
 | Ghostty | `ghostty/config` | Home Manager with `nix run "path:$PWD#switch"` |
-| Codex and Claude instructions and skills | `codex/`, `ai/skills/`, `nix/home/ai.nix` | Home Manager with `nix run "path:$PWD#switch"` |
+| Codex, Claude, and Antigravity (`agy`) instructions, skills, and portable settings | `ai/`, `codex/`, `agy/`, `nix/home/ai.nix`, `scripts/sync-agy-settings.sh` | Home Manager with `nix run "path:$PWD#switch"` |
 | macOS defaults | `nix/darwin/default.nix` | nix-darwin with `nix run "path:$PWD#darwin-switch"` |
 
 The macOS defaults currently declare `AppleShowAllExtensions` and Dock
@@ -34,6 +34,13 @@ auto-hide. The Home Manager switch app backs up conflicting files with the
 - The Powerlevel10k theme checkout at `~/powerlevel10k` remains a locally
   installed dependency. This change manages the prompt preferences; it does not
   vendor or pin the theme code.
+- The Antigravity CLI binary at `~/.local/bin/agy` remains locally installed
+  via the official self-updating installer so background updates and `agy update`
+  work outside the Nix store. Home Manager configures `$HOME/.local/bin` on
+  `PATH` declaratively, links shared skills and `AGENTS.md`, and merges portable
+  preferences from `agy/settings.json` while keeping authentication,
+  conversations, caches, `trustedWorkspaces`, `gcp`, and local `mcp_config.json`
+  outside the repository.
 - Other files under `~/Library/Preferences` are app and machine state. They
   remain local unless individual preferences are explicitly selected and
   expressed declaratively.
@@ -43,6 +50,7 @@ auto-hide. The Home Manager switch app backs up conflicting files with the
 | Candidate | Decision | Reason | Source of truth and apply method |
 | --- | --- | --- | --- |
 | Powerlevel10k | Include | Its config is actively sourced by Zsh and contains portable prompt preferences. | `zsh/p10k.zsh`, linked to `~/.p10k.zsh` by Home Manager; apply with `nix run "path:$PWD#switch"`. |
+| Antigravity CLI (`agy`) | Include | Portable CLI preferences, shared skills, shared instructions, and `$HOME/.local/bin` PATH can be managed cleanly without tracking auth or runtime state. | `agy/settings.json`, `ai/skills/`, `ai/AGENTS.md`, `nix/home/ai.nix`, `nix/home/shell.nix`; apply with `nix run "path:$PWD#switch"`. |
 | GitHub CLI (`gh`) | Defer | Its config is separate from authentication, but its preferences have not been curated for portability. | Existing `~/.config/gh/config.yml` remains the local source; manage selected preferences in a later change. |
 | VS Code settings and keybindings | Defer | Review portable editor preferences separately from MCP and model state. | Existing VS Code User files remain the local source and are edited in VS Code; no repository apply method is selected. |
 | Additional macOS defaults | Defer | Avoid bulk-exporting per-app and machine state; add only named preferences. | Add future selections to `nix/darwin/default.nix` and apply with `nix run "path:$PWD#darwin-switch"`. |

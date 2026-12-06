@@ -67,21 +67,22 @@ codex -m gpt-6-astra
 .
 ├── .github/
 ├── .codex/
-├── agy/
 ├── ai/
 │   └── skills/
 ├── codex/
 │   └── rules/
+├── config/
+│   ├── agy/
+│   ├── fish/
+│   ├── ghostty/
+│   ├── rex/
+│   ├── vscode/
+│   └── zsh/
 ├── doc/
-├── fish/
-├── ghostty/
 ├── git/
 ├── nix/
-├── rex/
 ├── scripts/
 ├── tests/
-├── vscode/
-├── zsh/
 └── flake.nix
 ```
 
@@ -114,7 +115,7 @@ codex -m gpt-6-astra
   details and the Remote Control requirement.
 - `dotfiles-pkg` remains available for `nix profile` compatibility, but
   `home.packages` is the primary source of truth.
-- VS Code extension IDs are curated in `vscode/extensions.txt`; export lists
+- VS Code extension IDs are curated in `config/vscode/extensions.txt`; export lists
   candidates, and only explicit `--add` selections change the manifest.
 
 ## Docs

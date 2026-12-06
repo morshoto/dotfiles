@@ -1,8 +1,6 @@
 {
   config,
   dotfilesDir,
-  lib,
-  pkgs,
   ...
 }:
 

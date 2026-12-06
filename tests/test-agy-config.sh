@@ -27,7 +27,7 @@ sync_script="$repo_root/scripts/sync-agy-settings.sh"
 cd "$repo_root"
 nix eval --impure --raw --expr '
   let
-    config = builtins.fromJSON (builtins.readFile ./agy/settings.json);
+    config = builtins.fromJSON (builtins.readFile ./config/agy/settings.json);
     expectedTopLevel = [
       "$schema"
       "agentMode"

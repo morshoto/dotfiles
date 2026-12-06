@@ -3,7 +3,7 @@
 set -euo pipefail
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-zsh_dir="$repo_root/zsh"
+zsh_dir="$repo_root/config/zsh"
 shell_config="$repo_root/nix/home/shell.nix"
 
 fail() {
@@ -27,7 +27,7 @@ done
 
 grep -Fq 'home.sessionPath = [ "$HOME/.local/bin" ];' "$shell_config" \
   || fail "Home Manager configures declarative ~/.local/bin PATH"
-grep -Fq 'initContent = builtins.readFile ../../zsh/init.zsh;' "$shell_config" \
+grep -Fq 'initContent = builtins.readFile ../../config/zsh/init.zsh;' "$shell_config" \
   || fail "Home Manager reads init content from a Zsh file"
 grep -Fq 'programs.zsh = {' "$shell_config" \
   || fail "Home Manager configures Zsh"
@@ -42,7 +42,7 @@ if grep -Eq 'shellAliases|case_insensitive_|matcher-list|powerlevel10k|home-mana
   fail "interactive behavior lives in zsh files"
 fi
 
-grep -Fqx 'zsh/local.zsh' "$repo_root/.gitignore" \
+grep -Fqx 'config/zsh/local.zsh' "$repo_root/.gitignore" \
   || fail "host-only zsh config is ignored"
 
 test_home="$(mktemp -d)"
@@ -118,17 +118,17 @@ else
 fi
 
 for file in init.zsh aliases.zsh environment.zsh keybindings.zsh completion.zsh integrations.zsh extra.zsh home-manager.zsh local.zsh; do
-  grep -Fq "$file" "$repo_root/zsh/README.md" \
+  grep -Fq "$file" "$repo_root/config/zsh/README.md" \
     || fail "zsh README documents $file"
 done
-grep -Fq '.p10k.zsh' "$repo_root/zsh/README.md" \
+grep -Fq '.p10k.zsh' "$repo_root/config/zsh/README.md" \
   || fail "zsh README documents host-owned Powerlevel10k settings"
-grep -Fq 'home-manager switch' "$repo_root/zsh/README.md" \
+grep -Fq 'home-manager switch' "$repo_root/config/zsh/README.md" \
   || fail "zsh README explains when edits take effect"
 
-[[ -f "$repo_root/fish/conf.d/local-bin.fish" ]] \
+[[ -f "$repo_root/config/fish/conf.d/local-bin.fish" ]] \
   || fail "Fish declaratively configures ~/.local/bin PATH"
-grep -Fq '$HOME/.local/bin' "$repo_root/fish/conf.d/local-bin.fish" \
+grep -Fq '$HOME/.local/bin' "$repo_root/config/fish/conf.d/local-bin.fish" \
   || fail "Fish local-bin config adds ~/.local/bin to PATH"
 
 printf 'ok: zsh config tests\n'

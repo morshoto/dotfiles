@@ -4,10 +4,10 @@ set -euo pipefail
 source_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 test_root="$(mktemp -d)"
 trap 'rm -rf "$test_root"' EXIT
-mkdir -p "$test_root/repo/vscode" "$test_root/bin"
-touch "$test_root/repo/flake.nix" "$test_root/repo/vscode/extensions.txt"
+mkdir -p "$test_root/repo/config/vscode" "$test_root/bin"
+touch "$test_root/repo/flake.nix" "$test_root/repo/config/vscode/extensions.txt"
 git -C "$test_root/repo" init -q
-git -C "$test_root/repo" add flake.nix vscode/extensions.txt
+git -C "$test_root/repo" add flake.nix config/vscode/extensions.txt
 git -C "$test_root/repo" -c user.name=Test -c user.email=test@example.com -c commit.gpgsign=false commit -qm baseline
 printf 'publisher.beta\npublisher.alpha\npublisher.beta\n' > "$test_root/installed"
 
@@ -39,16 +39,16 @@ run_install() { (cd "$test_root/repo" && bash "$source_root/scripts/apps/install
 run_export > "$test_root/candidates"
 grep -Fxq publisher.alpha "$test_root/candidates" || fail 'export lists alpha candidate'
 grep -Fxq publisher.beta "$test_root/candidates" || fail 'export lists beta candidate'
-[[ ! -s "$test_root/repo/vscode/extensions.txt" ]] || fail 'candidate review is read-only'
+[[ ! -s "$test_root/repo/config/vscode/extensions.txt" ]] || fail 'candidate review is read-only'
 
 if run_export --add publisher.alpha --add publisher.absent > "$test_root/output" 2>&1; then
   fail 'unknown installed ID is rejected'
 fi
-[[ ! -s "$test_root/repo/vscode/extensions.txt" ]] || fail 'invalid batch leaves manifest unchanged'
+[[ ! -s "$test_root/repo/config/vscode/extensions.txt" ]] || fail 'invalid batch leaves manifest unchanged'
 
 run_export --add publisher.beta --add publisher.alpha --add publisher.beta > "$test_root/output"
 printf 'publisher.alpha\npublisher.beta\n' > "$test_root/expected"
-cmp -s "$test_root/expected" "$test_root/repo/vscode/extensions.txt" \
+cmp -s "$test_root/expected" "$test_root/repo/config/vscode/extensions.txt" \
   || fail 'explicit additions are sorted and unique'
 run_export > "$test_root/candidates"
 [[ "$(wc -l < "$test_root/candidates" | tr -d ' ')" == 1 ]] \
@@ -72,7 +72,7 @@ grep -Fq 'Failed to install: publisher.beta' "$test_root/output" \
 if MOCK_LIST_FAIL=1 run_export --add publisher.alpha > "$test_root/output" 2>&1; then
   fail 'export rejects failed VS Code listing'
 fi
-cmp -s "$test_root/expected" "$test_root/repo/vscode/extensions.txt" \
+cmp -s "$test_root/expected" "$test_root/repo/config/vscode/extensions.txt" \
   || fail 'failed listing leaves manifest unchanged'
 if MOCK_LIST_FAIL=1 run_install > "$test_root/output" 2>&1; then
   fail 'restore rejects failed VS Code listing'

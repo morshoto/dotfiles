@@ -11,7 +11,7 @@
   (`~/.gemini/config/skills`), and shared instructions are linked to Codex and
   Antigravity (`~/.gemini/config/AGENTS.md`).
 - `$HOME/.local/bin` is added declaratively via Home Manager `home.sessionPath`,
-  `zsh/environment.zsh`, and `fish/conf.d/local-bin.fish` for locally installed
+  `config/zsh/environment.zsh`, and `config/fish/conf.d/local-bin.fish` for locally installed
   tools such as `agy`.
 - `home.packages` is the canonical CLI package list. The `dotfiles-pkg` flake
   package is retained as a compatibility bundle for `nix profile` workflows.

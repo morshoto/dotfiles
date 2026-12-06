@@ -3,7 +3,6 @@
 {
   imports = [
     ./packages.nix
-    ./dotfiles.nix
     ./agy.nix
     ./rex.nix
     ./ghostty.nix
@@ -12,5 +11,6 @@
     ./ai.nix
   ];
 
+  xdg.enable = true;
   programs.home-manager.enable = true;
 }

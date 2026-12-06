@@ -1,6 +1,6 @@
 set -euo pipefail
 
-manifest="$PWD/vscode/extensions.txt"
+manifest="$PWD/config/vscode/extensions.txt"
 [[ -f "$manifest" && -f "$PWD/flake.nix" ]] || {
   printf 'Run this command from the dotfiles repository root.\n' >&2
   exit 1

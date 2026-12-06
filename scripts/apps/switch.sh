@@ -61,6 +61,7 @@ activation_phase_label() {
     onFilesChange) printf 'Run file change hooks' ;;
     setupLaunchAgents) printf 'Set up launch agents' ;;
     syncAgySettings) printf 'Sync Antigravity CLI settings' ;;
+    syncRexAppearance) printf 'Sync Rex appearance' ;;
     *) printf '%s' "$1" ;;
   esac
 }

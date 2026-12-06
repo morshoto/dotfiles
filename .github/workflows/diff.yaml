@@ -10,6 +10,7 @@ on:
       - codex/**
       - ai/**
       - ghostty/**
+      - rex/**
       - fish/**
       - git/**
       - scripts/**
@@ -53,6 +54,7 @@ jobs:
               codex \
               ai \
               ghostty \
+              rex \
               fish \
               git \
               scripts \

@@ -24,6 +24,7 @@ the repository root.
 | `nix run "path:$PWD#darwin-switch"` | Apply nix-darwin system settings and Home Manager; this command uses `sudo`. |
 | `./scripts/bootstrap` | Set up a fresh supported Apple Silicon Mac and apply its Home Manager configuration. |
 | `nix run "path:$PWD#install-vscode-extensions"` | Install missing IDs from the curated `vscode/extensions.txt` manifest with VS Code's `code` command. Existing extra extensions are left alone. |
+| `nix run "path:$PWD#sync-rex-appearance"` | Verify supported actions on a connected macOS Rex client and apply `rex/appearance.json` and `rex/themes/TokyoNight-Ghostty` via official `rex do` actions (requires Remote Control enabled in Rex.app). Pass `-- --dry-run` or `-- --verify-only` to inspect without changing settings. |
 
 ## Maintain the flake
 

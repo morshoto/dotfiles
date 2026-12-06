@@ -19,6 +19,7 @@ for command in \
   'nix run "path:$PWD#build"' \
   'nix run "path:$PWD#help"' \
   'nix run "path:$PWD#switch"' \
+  'nix run "path:$PWD#sync-rex-appearance"' \
   'nix run "path:$PWD#darwin-switch"' \
   'nix run "path:$PWD#fmt"' \
   'nix run "path:$PWD#update"' \
@@ -51,7 +52,7 @@ grep -Fq 'username' "$repo_root/doc/nix-install.md" \
   || fail "install docs explain local user overrides"
 
 layout="$(sed -n '/^## Layout$/,/^## Notes$/p' "$repo_root/README.md")"
-for entry in agy ai codex doc fish git ghostty nix scripts tests zsh; do
+for entry in agy ai codex doc fish git ghostty nix rex scripts tests zsh; do
   grep -Fq "├── $entry/" <<<"$layout" \
     || fail "README layout includes $entry"
 done

@@ -1,0 +1,57 @@
+{
+  "theme": {
+    "name": "TokyoNight-Ghostty",
+    "file": "themes/TokyoNight-Ghostty",
+    "paletteAction": "client.setting.themes.dark.palette"
+  },
+  "settings": [
+    {
+      "action": "client.setting.interface.appearance.scheme",
+      "value": "dark"
+    },
+    {
+      "action": "client.setting.interface.appearance.style",
+      "value": "classic"
+    },
+    {
+      "action": "client.setting.interface.appearance.tint",
+      "value": true
+    },
+    {
+      "action": "client.setting.interface.panes.density",
+      "value": "compact"
+    },
+    {
+      "action": "client.setting.interface.panes.headers",
+      "value": "hidden"
+    },
+    {
+      "action": "client.setting.interface.active_panes.active_border",
+      "value": false
+    },
+    {
+      "action": "client.setting.interface.pane_padding.horizontal",
+      "value": 20
+    },
+    {
+      "action": "client.setting.interface.pane_padding.vertical",
+      "value": 5
+    },
+    {
+      "action": "client.setting.terminal.typography.font",
+      "value": "JetBrains Mono"
+    },
+    {
+      "action": "client.setting.terminal.typography.size",
+      "value": 13
+    },
+    {
+      "action": "client.setting.terminal.cursor.style",
+      "value": "block"
+    },
+    {
+      "action": "client.setting.terminal.cursor.blink",
+      "value": "normal"
+    }
+  ]
+}

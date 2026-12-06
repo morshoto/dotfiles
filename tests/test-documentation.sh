@@ -52,9 +52,14 @@ grep -Fq 'username' "$repo_root/doc/nix-install.md" \
   || fail "install docs explain local user overrides"
 
 layout="$(sed -n '/^## Layout$/,/^## Notes$/p' "$repo_root/README.md")"
-for entry in agy ai codex doc fish git ghostty nix rex scripts tests zsh; do
+for entry in ai codex config doc git nix scripts tests; do
   grep -Fq "├── $entry/" <<<"$layout" \
     || fail "README layout includes $entry"
+done
+
+for app in agy fish ghostty rex vscode zsh; do
+  [[ -d "$repo_root/config/$app" ]] || fail "config/$app exists"
+  grep -Eq "[├└]── $app/" <<<"$layout" || fail "README layout includes $app"
 done
 
 if grep -Fq 'claude/skills/' <<<"$layout" || grep -Fq 'codex/skills/' <<<"$layout"; then
@@ -89,7 +94,7 @@ for decision in \
     || fail "inventory records decision: $decision"
 done
 
-grep -Fq 'zsh/p10k.zsh' "$inventory" \
+grep -Fq 'config/zsh/p10k.zsh' "$inventory" \
   || fail "inventory names the Powerlevel10k source of truth"
 grep -Fq 'nix run "path:$PWD#switch"' "$inventory" \
   || fail "inventory explains how to apply selected settings"
@@ -100,11 +105,11 @@ grep -Fq 'mcp.json' "$inventory" \
 grep -Fq 'chatLanguageModels.json' "$inventory" \
   || fail "inventory keeps VS Code model state local"
 
-[[ -f "$repo_root/zsh/p10k.zsh" ]] \
+[[ -f "$repo_root/config/zsh/p10k.zsh" ]] \
   || fail "Powerlevel10k config has a repository source"
-grep -Fq 'home.file.".p10k.zsh".source' "$repo_root/nix/home/dotfiles.nix" \
+grep -Fq 'home.file.".p10k.zsh".source' "$repo_root/nix/home/shell.nix" \
   || fail "Home Manager applies the Powerlevel10k config"
-if grep -Eq 'Google application credentials|deathray-testing' "$repo_root/zsh/p10k.zsh"; then
+if grep -Eq 'Google application credentials|deathray-testing' "$repo_root/config/zsh/p10k.zsh"; then
   fail "Powerlevel10k config excludes local credential examples"
 fi
 if grep -REq 'home\.file\..*(gh/hosts\.yml|mcp\.json|chatLanguageModels\.json)' \
@@ -121,5 +126,10 @@ grep -Fq 'darwin-switch' "$repo_root/doc/notes.md" \
 if grep -Fq 'nix-darwin is intentionally not included yet' "$repo_root/doc/notes.md"; then
   fail "repo notes do not claim nix-darwin is absent"
 fi
+
+[[ -f "$repo_root/config/ghostty/config" ]] \
+  || fail "Ghostty configuration lives under config/"
+grep -Fq 'Library/Application Support/com.mitchellh.ghostty/config' "$repo_root/nix/home/ghostty.nix" \
+  || fail "Ghostty module owns the existing macOS configuration link"
 
 printf 'ok: documentation tests\n'

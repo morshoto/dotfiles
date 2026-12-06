@@ -4,6 +4,7 @@ ai/skills/.system
 .direnv
 .env
 nix/local.nix
+config/zsh/local.zsh
 zsh/local.zsh
 result
 result-*

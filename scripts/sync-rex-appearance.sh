@@ -6,7 +6,7 @@ usage() {
   cat <<'EOF'
 Usage: sync-rex-appearance.sh [options]
 
-Synchronizes declarative Rex client appearance settings from rex/appearance.json
+Synchronizes declarative Rex client appearance settings from config/rex/appearance.json
 using official `rex do` actions.
 
 Options:
@@ -24,7 +24,7 @@ EOF
 }
 
 script_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-default_config_path="$script_dir/../rex/appearance.json"
+default_config_path="$script_dir/../config/rex/appearance.json"
 
 config_path="$default_config_path"
 jq_bin="${JQ_BIN:-jq}"

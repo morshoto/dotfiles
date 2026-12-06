@@ -17,17 +17,17 @@ file_mode() {
   fi
 }
 
-portable_settings="$repo_root/agy/settings.json"
+portable_settings="$repo_root/config/agy/settings.json"
 sync_script="$repo_root/scripts/sync-agy-settings.sh"
 
 [[ -f "$portable_settings" ]] || fail "portable Antigravity CLI settings exist"
 [[ -x "$sync_script" ]] || fail "Antigravity CLI settings sync script is executable"
-[[ -f "$repo_root/agy/README.md" ]] || fail "Antigravity CLI configuration is documented"
+[[ -f "$repo_root/config/agy/README.md" ]] || fail "Antigravity CLI configuration is documented"
 
 cd "$repo_root"
 nix eval --impure --raw --expr '
   let
-    config = builtins.fromJSON (builtins.readFile ./agy/settings.json);
+    config = builtins.fromJSON (builtins.readFile ./config/agy/settings.json);
     expectedTopLevel = [
       "$schema"
       "agentMode"
@@ -66,7 +66,7 @@ nix eval --impure --raw --expr '
 ' >/dev/null || fail "portable agy settings parse and contain only reviewed portable keys"
 
 if git -C "$repo_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  if git -C "$repo_root" check-ignore -q agy/settings.json; then
+  if git -C "$repo_root" check-ignore -q config/agy/settings.json; then
     fail "portable agy settings file must not be ignored"
   fi
 fi
@@ -75,9 +75,9 @@ grep -Fq '".gemini/config/skills"' "$repo_root/nix/home/ai.nix" \
   || fail "Home Manager links Antigravity shared skills"
 grep -Fq '".gemini/config/AGENTS.md"' "$repo_root/nix/home/ai.nix" \
   || fail "Home Manager links Antigravity shared instructions"
-grep -Fq '".gemini/antigravity-cli/portable.settings.json"' "$repo_root/nix/home/ai.nix" \
+grep -Fq '".gemini/antigravity-cli/portable.settings.json"' "$repo_root/nix/home/agy.nix" \
   || fail "Home Manager links portable Antigravity CLI settings"
-grep -Fq 'sync-agy-settings.sh' "$repo_root/nix/home/ai.nix" \
+grep -Fq 'sync-agy-settings.sh' "$repo_root/nix/home/agy.nix" \
   || fail "Home Manager activation syncs Antigravity CLI settings"
 
 jq_bin="$(command -v jq)"
@@ -137,6 +137,10 @@ chmod 600 "$target"
 [[ "$("$jq_bin" -r '.permissions.allow[0]' "$target")" == "command(git status)" ]] \
   || fail "sync preserves local permissions"
 
+cp "$target" "$target.expected"
+"$sync_script" "$jq_bin" "$portable_settings" "$target"
+cmp -s "$target.expected" "$target" || fail "repeated sync is idempotent"
+
 # 3. Dry run does not modify existing settings.json.
 cat >"$target" <<'JSON'
 {"colorScheme": "solarized dark"}
@@ -152,11 +156,11 @@ printf '{not valid json\n' >"$target"
 [[ "$("$jq_bin" -r '.colorScheme' "$target")" == "tokyo night" ]] \
   || fail "corrupted settings.json is replaced with valid portable settings"
 
-grep -Fq 'agy/settings.json' "$repo_root/agy/README.md" \
+grep -Fq 'config/agy/settings.json' "$repo_root/config/agy/README.md" \
   || fail "agy docs name the tracked portable settings source"
-grep -Fq 'agy --settings' "$repo_root/agy/README.md" \
+grep -Fq 'agy --settings' "$repo_root/config/agy/README.md" \
   || fail "agy docs explain explicit --settings usage"
-grep -Fq 'nix run "path:$PWD#switch"' "$repo_root/agy/README.md" \
+grep -Fq 'nix run "path:$PWD#switch"' "$repo_root/config/agy/README.md" \
   || fail "agy docs explain applying via Home Manager"
 
 printf 'ok: Antigravity CLI configuration tests\n'

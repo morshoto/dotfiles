@@ -67,21 +67,22 @@ codex -m gpt-6-astra
 .
 ├── .github/
 ├── .codex/
-├── agy/
 ├── ai/
 │   └── skills/
 ├── codex/
 │   └── rules/
+├── config/
+│   ├── agy/
+│   ├── fish/
+│   ├── ghostty/
+│   ├── rex/
+│   ├── vscode/
+│   └── zsh/
 ├── doc/
-├── fish/
-├── ghostty/
 ├── git/
 ├── nix/
-├── rex/
 ├── scripts/
 ├── tests/
-├── vscode/
-├── zsh/
 └── flake.nix
 ```
 
@@ -105,16 +106,16 @@ codex -m gpt-6-astra
   authentication and session data stay outside the repository.
 - Portable Codex defaults live in `codex/portable.config.toml`; see
   [Codex configuration](codex/README.md) for applying and editing them.
-- Portable Antigravity CLI (`agy`) preferences live in `agy/settings.json` and
+- Portable Antigravity CLI (`agy`) preferences live in `config/agy/settings.json` and
   are merged into `~/.gemini/antigravity-cli/settings.json` on `switch`; see
-  [Antigravity CLI configuration](agy/README.md) for details.
-- Rex server-side Lua bindings live in `rex/init.lua` and declarative macOS
-  client appearance lives in `rex/appearance.json` and
-  `rex/themes/TokyoNight-Ghostty`; see [Rex configuration](rex/README.md) for
+  [Antigravity CLI configuration](config/agy/README.md) for details.
+- Rex server-side Lua bindings live in `config/rex/init.lua` and declarative macOS
+  client appearance lives in `config/rex/appearance.json` and
+  `config/rex/themes/TokyoNight-Ghostty`; see [Rex configuration](config/rex/README.md) for
   details and the Remote Control requirement.
 - `dotfiles-pkg` remains available for `nix profile` compatibility, but
   `home.packages` is the primary source of truth.
-- VS Code extension IDs are curated in `vscode/extensions.txt`; export lists
+- VS Code extension IDs are curated in `config/vscode/extensions.txt`; export lists
   candidates, and only explicit `--add` selections change the manifest.
 
 ## Docs

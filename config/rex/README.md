@@ -6,20 +6,20 @@ inventing unsupported Lua keys or editing undocumented macOS preference files.
 
 | File | Owner and purpose |
 | --- | --- |
-| `rex/init.lua` | Server-side Lua configuration (keybindings, e.g., JIS Option+¥ -> `\`). Linked to `~/.config/rex/init.lua` by Home Manager. |
-| `rex/appearance.json` | Declarative client appearance settings expressed as official `client.setting.*` actions and theme metadata. Linked to `~/.config/rex/appearance.json`. |
-| `rex/themes/TokyoNight-Ghostty` | Ghostty-format Tokyo Night color theme with Ghostty's `#ff88ff` cursor color override. Linked to `~/.config/rex/themes/TokyoNight-Ghostty`. |
+| `config/rex/init.lua` | Server-side Lua configuration (keybindings, e.g., JIS Option+¥ -> `\`). Linked to `~/.config/rex/init.lua` by Home Manager. |
+| `config/rex/appearance.json` | Declarative client appearance settings expressed as official `client.setting.*` actions and theme metadata. Linked to `~/.config/rex/appearance.json`. |
+| `config/rex/themes/TokyoNight-Ghostty` | Ghostty-format Tokyo Night color theme with Ghostty's `#ff88ff` cursor color override. Linked to `~/.config/rex/themes/TokyoNight-Ghostty`. |
 | `ai/skills/rex/SKILL.md` | Rex agent skill stub shared across Codex, Claude Code, and Antigravity. |
-| `scripts/sync-rex-appearance.sh` | Idempotent synchronization script that verifies installed Rex actions and applies `rex/appearance.json` via `rex do`. |
+| `scripts/sync-rex-appearance.sh` | Idempotent synchronization script that verifies installed Rex actions and applies `config/rex/appearance.json` via `rex do`. |
 
 ## Ghostty appearance parity
 
-`rex/appearance.json` and `rex/themes/TokyoNight-Ghostty` mirror `ghostty/config`
+`config/rex/appearance.json` and `config/rex/themes/TokyoNight-Ghostty` mirror `config/ghostty/config`
 and apply the requested Rex interface layout:
 
 | Source / Preference | Rex action | Value |
 | --- | --- | --- |
-| Ghostty `theme = tokyonight` + `cursor-color = FF88FF` | `client.theme.import` + `client.setting.themes.dark.palette` | `TokyoNight-Ghostty` (`rex/themes/TokyoNight-Ghostty`) |
+| Ghostty `theme = tokyonight` + `cursor-color = FF88FF` | `client.theme.import` + `client.setting.themes.dark.palette` | `TokyoNight-Ghostty` (`config/rex/themes/TokyoNight-Ghostty`) |
 | Always dark Tokyo Night | `client.setting.interface.appearance.scheme` | `"dark"` |
 | Classic interface style | `client.setting.interface.appearance.style` | `"classic"` |
 | Tint interface chrome with theme | `client.setting.interface.appearance.tint` | `true` |
@@ -42,7 +42,7 @@ Notes on Ghostty options without a 1:1 `client.setting.*` counterpart:
 - Ghostty window dimensions (`window-width`, `window-height`), custom icon
   colors, and quick-terminal animation duration are Ghostty-specific.
 - Unrelated Rex user preferences (notifications, remote hosts, startup command,
-  etc.) and `rex/init.lua` keybindings are left untouched.
+  etc.) and `config/rex/init.lua` keybindings are left untouched.
 
 ## Applying appearance settings
 

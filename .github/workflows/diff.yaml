@@ -6,16 +6,12 @@ on:
       - flake.lock
       - flake.nix
       - nix/**
-      - agy/**
+      - config/**
       - codex/**
       - ai/**
-      - ghostty/**
-      - rex/**
-      - fish/**
       - git/**
       - scripts/**
       - tests/**
-      - zsh/**
       - README.md
       - doc/**
 
@@ -50,16 +46,12 @@ jobs:
               flake.lock \
               flake.nix \
               nix \
-              agy \
+              config \
               codex \
               ai \
-              ghostty \
-              rex \
-              fish \
               git \
               scripts \
               tests \
-              zsh \
               README.md \
               doc
           )"

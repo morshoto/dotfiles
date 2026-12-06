@@ -1,6 +1,6 @@
 set -euo pipefail
 
-manifest="$PWD/vscode/extensions.txt"
+manifest="$PWD/config/vscode/extensions.txt"
 [[ -f "$manifest" && -f "$PWD/flake.nix" ]] || {
   printf 'Run this command from the dotfiles repository root.\n' >&2
   exit 1
@@ -37,7 +37,7 @@ fi
 LC_ALL=C sort -u "$installed_file" -o "$installed_file"
 
 if (( addition_count == 0 )); then
-  printf 'Installed extensions absent from vscode/extensions.txt:\n'
+  printf 'Installed extensions absent from config/vscode/extensions.txt:\n'
   LC_ALL=C comm -23 "$installed_file" <(LC_ALL=C sort -u "$manifest")
   exit 0
 fi
@@ -60,5 +60,5 @@ if cmp -s "$manifest" "$next_file"; then
 fi
 mv "$next_file" "$manifest"
 next_file=""
-printf 'Updated vscode/extensions.txt. Review the diff before committing:\n'
-git diff -- vscode/extensions.txt
+printf 'Updated config/vscode/extensions.txt. Review the diff before committing:\n'
+git diff -- config/vscode/extensions.txt

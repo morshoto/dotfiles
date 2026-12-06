@@ -15,4 +15,6 @@
   tools such as `agy`.
 - `home.packages` is the canonical CLI package list. The `dotfiles-pkg` flake
   package is retained as a compatibility bundle for `nix profile` workflows.
-- nix-darwin exposes `darwinConfigurations.apple-silicon` for system settings.
+- `nix-darwin` manages macOS system configuration alongside Home Manager and
+  exposes `darwinConfigurations.apple-silicon` with the `darwin-switch` app for
+  applying changes.

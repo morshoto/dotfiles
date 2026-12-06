@@ -14,7 +14,7 @@ inventing unsupported Lua keys or editing undocumented macOS preference files.
 
 ## Ghostty appearance parity
 
-`rex/appearance.json` and `rex/themes/TokyoNight-Ghostty` mirror `ghostty/config`
+`rex/appearance.json` and `rex/themes/TokyoNight-Ghostty` mirror `config/ghostty/config`
 and apply the requested Rex interface layout:
 
 | Source / Preference | Rex action | Value |

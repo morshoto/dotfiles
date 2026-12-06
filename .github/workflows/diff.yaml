@@ -10,7 +10,7 @@ on:
       - codex/**
       - ai/**
       - config/ghostty/**
-      - rex/**
+      - config/rex/**
       - fish/**
       - git/**
       - scripts/**

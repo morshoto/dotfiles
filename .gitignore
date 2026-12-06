@@ -36,3 +36,5 @@ codex/skills/nix-java-springboot-setup/
 codex/skills/pr_create/
 codex/skills/pr_review/
 codex/skills/screwdriver-reader/
+
+.codex/worktree/

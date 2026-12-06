@@ -127,9 +127,9 @@ if grep -Fq 'nix-darwin is intentionally not included yet' "$repo_root/doc/notes
   fail "repo notes do not claim nix-darwin is absent"
 fi
 
-printf 'ok: documentation tests\n'
-
 [[ -f "$repo_root/config/ghostty/config" ]] \
   || fail "Ghostty configuration lives under config/"
 grep -Fq 'Library/Application Support/com.mitchellh.ghostty/config' "$repo_root/nix/home/ghostty.nix" \
   || fail "Ghostty module owns the existing macOS configuration link"
+
+printf 'ok: documentation tests\n'

@@ -1,6 +1,9 @@
 set -euo pipefail
 export HOME="$TMPDIR/home"
-mkdir -p "$HOME"
+export XDG_CACHE_HOME="$TMPDIR/cache"
+export NIX_CONFIG="experimental-features = nix-command flakes"
+export NIX_REMOTE="dummy://"
+mkdir -p "$HOME" "$XDG_CACHE_HOME"
 
 for test_script in \
   "$src/tests/test-bootstrap.sh" \

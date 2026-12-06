@@ -9,9 +9,13 @@ fail() {
   exit 1
 }
 
-checks="$(nix eval --json "path:$repo_root#checks.aarch64-darwin" \
-  --apply 'builtins.attrNames')" \
-  || fail "flake exposes checks for the primary system"
+if [[ "${DOTFILES_IN_NIX_SANDBOX:-0}" == 1 ]]; then
+  checks="${DOTFILES_FLAKE_CHECKS_JSON:?}"
+else
+  checks="$(nix eval --json "path:$repo_root#checks.aarch64-darwin" \
+    --apply 'builtins.attrNames')" \
+    || fail "flake exposes checks for the primary system"
+fi
 
 for check in home-manager-build nix-format shell-syntax repository-tests; do
   grep -Fq "\"$check\"" <<<"$checks" \

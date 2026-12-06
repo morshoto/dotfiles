@@ -108,9 +108,9 @@ codex -m gpt-6-astra
 - Portable Antigravity CLI (`agy`) preferences live in `agy/settings.json` and
   are merged into `~/.gemini/antigravity-cli/settings.json` on `switch`; see
   [Antigravity CLI configuration](agy/README.md) for details.
-- Rex server-side Lua bindings live in `rex/init.lua` and declarative macOS
-  client appearance lives in `rex/appearance.json` and
-  `rex/themes/TokyoNight-Ghostty`; see [Rex configuration](rex/README.md) for
+- Rex server-side Lua bindings live in `config/rex/init.lua` and declarative macOS
+  client appearance lives in `config/rex/appearance.json` and
+  `config/rex/themes/TokyoNight-Ghostty`; see [Rex configuration](config/rex/README.md) for
   details and the Remote Control requirement.
 - `dotfiles-pkg` remains available for `nix profile` compatibility, but
   `home.packages` is the primary source of truth.

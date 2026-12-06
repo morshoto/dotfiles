@@ -17,27 +17,27 @@ file_mode() {
   fi
 }
 
-rex_init="$repo_root/rex/init.lua"
-appearance_config="$repo_root/rex/appearance.json"
-theme_file="$repo_root/rex/themes/TokyoNight-Ghostty"
-rex_readme="$repo_root/rex/README.md"
+rex_init="$repo_root/config/rex/init.lua"
+appearance_config="$repo_root/config/rex/appearance.json"
+theme_file="$repo_root/config/rex/themes/TokyoNight-Ghostty"
+rex_readme="$repo_root/config/rex/README.md"
 rex_skill="$repo_root/ai/skills/rex/SKILL.md"
 sync_script="$repo_root/scripts/sync-rex-appearance.sh"
 app_script="$repo_root/scripts/apps/sync-rex-appearance.sh"
 
-[[ -f "$rex_init" ]] || fail "rex/init.lua exists"
-[[ -f "$appearance_config" ]] || fail "rex/appearance.json exists"
+[[ -f "$rex_init" ]] || fail "config/rex/init.lua exists"
+[[ -f "$appearance_config" ]] || fail "config/rex/appearance.json exists"
 [[ -f "$theme_file" ]] || fail "TokyoNight-Ghostty theme file exists"
-[[ -f "$rex_readme" ]] || fail "rex/README.md exists"
+[[ -f "$rex_readme" ]] || fail "config/rex/README.md exists"
 [[ -f "$rex_skill" ]] || fail "ai/skills/rex/SKILL.md exists"
 [[ -x "$sync_script" ]] || fail "scripts/sync-rex-appearance.sh is executable"
 [[ -f "$app_script" ]] || fail "scripts/apps/sync-rex-appearance.sh exists"
 
 # Preserve PR #44 init.lua keybinding and ensure no invented Lua appearance keys.
 grep -Fq 'rex.bind("alt+[IntlYen]", "pane.send_key", { key = "\\" })' "$rex_init" \
-  || fail "rex/init.lua preserves the existing JIS Option+Yen keybinding"
+  || fail "config/rex/init.lua preserves the existing JIS Option+Yen keybinding"
 if grep -Eq 'rex\.set[[:space:]]*\(' "$rex_init"; then
-  fail "rex/init.lua does not invent unsupported Lua appearance settings"
+  fail "config/rex/init.lua does not invent unsupported Lua appearance settings"
 fi
 
 # Ensure sync script uses official rex actions rather than undocumented macOS preference keys.
@@ -46,7 +46,7 @@ if grep -Eq 'defaults[[:space:]]+(read|write)|plutil|com\.superlogical\.rex\.pli
 fi
 
 if git -C "$repo_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
-  for tracked in rex/init.lua rex/appearance.json rex/themes/TokyoNight-Ghostty rex/README.md; do
+  for tracked in config/rex/init.lua config/rex/appearance.json config/rex/themes/TokyoNight-Ghostty config/rex/README.md; do
     if git -C "$repo_root" check-ignore -q "$tracked"; then
       fail "$tracked must not be git-ignored"
     fi
@@ -54,15 +54,15 @@ if git -C "$repo_root" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
 fi
 
 # Verify Home Manager and package integration.
-grep -Fq '".config/rex/init.lua"' "$repo_root/nix/home/dotfiles.nix" \
+grep -Fq '".config/rex/init.lua"' "$repo_root/nix/home/rex.nix" \
   || fail "Home Manager preserves ~/.config/rex/init.lua link"
-grep -Fq '".config/rex/appearance.json"' "$repo_root/nix/home/dotfiles.nix" \
+grep -Fq '".config/rex/appearance.json"' "$repo_root/nix/home/rex.nix" \
   || fail "Home Manager links ~/.config/rex/appearance.json"
-grep -Fq '".config/rex/themes/TokyoNight-Ghostty"' "$repo_root/nix/home/dotfiles.nix" \
+grep -Fq '".config/rex/themes/TokyoNight-Ghostty"' "$repo_root/nix/home/rex.nix" \
   || fail "Home Manager links ~/.config/rex/themes/TokyoNight-Ghostty"
-grep -Fq 'sync-rex-appearance.sh' "$repo_root/nix/home/dotfiles.nix" \
+grep -Fq 'sync-rex-appearance.sh' "$repo_root/nix/home/rex.nix" \
   || fail "Home Manager activation invokes sync-rex-appearance.sh"
-grep -Fq -- '--optional' "$repo_root/nix/home/dotfiles.nix" \
+grep -Fq -- '--optional' "$repo_root/nix/home/rex.nix" \
   || fail "Home Manager activation runs Rex appearance sync in optional mode"
 grep -Fq 'jetbrains-mono' "$repo_root/nix/packages.nix" \
   || fail "packages.nix installs JetBrains Mono to match Ghostty's default font"
@@ -86,7 +86,7 @@ done
 jq_bin="$(command -v jq)"
 [[ -n "$jq_bin" ]] || fail "jq is available for Rex tests"
 
-# Verify rex/appearance.json matches Ghostty config and requested Rex appearance settings.
+# Verify config/rex/appearance.json matches Ghostty config and requested Rex appearance settings.
 "$jq_bin" -e '
   .theme.name == "TokyoNight-Ghostty"
   and .theme.file == "themes/TokyoNight-Ghostty"
@@ -106,7 +106,7 @@ jq_bin="$(command -v jq)"
     "client.setting.terminal.cursor.blink": "normal"
   }
 ' "$appearance_config" >/dev/null \
-  || fail "rex/appearance.json declares the expected Ghostty-matched Rex settings"
+  || fail "config/rex/appearance.json declares the expected Ghostty-matched Rex settings"
 
 # Create isolated test harness with a mock rex CLI.
 test_root="$(mktemp -d)"
@@ -452,13 +452,13 @@ grep -Fq 'Verified 14 Rex appearance actions' <<<"$out" \
   || fail "scripts/apps/sync-rex-appearance.sh delegates to sync-rex-appearance.sh"
 
 # 11. Documentation mentions key files, actions, and commands.
-grep -Fq 'rex/appearance.json' "$rex_readme" \
-  || fail "rex/README.md documents rex/appearance.json"
-grep -Fq 'rex/themes/TokyoNight-Ghostty' "$rex_readme" \
-  || fail "rex/README.md documents rex/themes/TokyoNight-Ghostty"
+grep -Fq 'config/rex/appearance.json' "$rex_readme" \
+  || fail "config/rex/README.md documents config/rex/appearance.json"
+grep -Fq 'config/rex/themes/TokyoNight-Ghostty' "$rex_readme" \
+  || fail "config/rex/README.md documents config/rex/themes/TokyoNight-Ghostty"
 grep -Fq 'Remote Control' "$rex_readme" \
-  || fail "rex/README.md documents the Remote Control requirement"
+  || fail "config/rex/README.md documents the Remote Control requirement"
 grep -Fq 'nix run "path:$PWD#sync-rex-appearance"' "$rex_readme" \
-  || fail "rex/README.md documents the sync-rex-appearance command"
+  || fail "config/rex/README.md documents the sync-rex-appearance command"
 
 printf 'ok: Rex configuration and appearance sync tests\n'

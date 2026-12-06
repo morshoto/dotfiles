@@ -4,6 +4,7 @@
   imports = [
     ./packages.nix
     ./dotfiles.nix
+    ./rex.nix
     ./ghostty.nix
     ./git.nix
     ./shell.nix

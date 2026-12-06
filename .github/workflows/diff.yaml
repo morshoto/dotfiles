@@ -9,7 +9,7 @@ on:
       - agy/**
       - codex/**
       - ai/**
-      - ghostty/**
+      - config/ghostty/**
       - rex/**
       - fish/**
       - git/**

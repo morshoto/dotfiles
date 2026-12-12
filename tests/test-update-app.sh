@@ -8,6 +8,7 @@ test_root="$(mktemp -d)"
 mock_bin="$test_root/bin"
 test_repo="$test_root/repo"
 mock_log="$test_root/nix-calls"
+trap 'rm -rf "$test_root"' EXIT
 
 fail() {
   printf 'FAIL: %s\n' "$1" >&2
@@ -27,7 +28,13 @@ cat > "$mock_bin/nix" <<'MOCK'
 #!/usr/bin/env bash
 set -euo pipefail
 case "$1" in
+  config)
+    [[ "$2 $3" == 'show access-tokens' ]]
+    printf '%s\n' "${MOCK_CONFIGURED_TOKENS:-}"
+    ;;
   flake)
+    [[ "$NIX_CONFIG" == "$MOCK_EXPECTED_UPDATE_CONFIG" ]] \
+      || { printf 'Unexpected config during flake update\n' >&2; exit 91; }
     printf 'flake %s\n' "$2" >> "$MOCK_NIX_LOG"
     if [[ "${MOCK_UPDATE_STATUS:-0}" != 0 ]]; then
       exit "$MOCK_UPDATE_STATUS"
@@ -35,6 +42,7 @@ case "$1" in
     cp "$FAKE_UPDATED_LOCK" "$PWD/flake.lock"
     ;;
   eval)
+    [[ "$NIX_CONFIG" == "$MOCK_ORIGINAL_CONFIG" ]]
     printf 'eval\n' >> "$MOCK_NIX_LOG"
     if [[ "${MOCK_SUMMARY_STATUS:-0}" != 0 ]]; then
       exit "$MOCK_SUMMARY_STATUS"
@@ -42,6 +50,7 @@ case "$1" in
     exec "$REAL_NIX" "$@"
     ;;
   run)
+    [[ "$NIX_CONFIG" == "$MOCK_ORIGINAL_CONFIG" ]]
     printf 'run %s\n' "$2" >> "$MOCK_NIX_LOG"
     printf '[+] Home Manager switch\n'
     if [[ "${MOCK_SWITCH_STATUS:-0}" != 0 ]]; then
@@ -55,10 +64,22 @@ case "$1" in
     ;;
 esac
 MOCK
-chmod +x "$mock_bin/nix"
+cat > "$mock_bin/gh" <<'MOCK'
+#!/usr/bin/env bash
+set -euo pipefail
+[[ "$*" == 'auth token --hostname github.com' ]]
+[[ "${MOCK_GH_STATUS:-0}" == 0 ]] || exit "$MOCK_GH_STATUS"
+printf 'fake-gh-token\n'
+MOCK
+chmod +x "$mock_bin/nix" "$mock_bin/gh"
+
+export MOCK_ORIGINAL_CONFIG='extra-access-tokens = gitlab.example=fake-existing-token'
+export MOCK_EXPECTED_UPDATE_CONFIG="$MOCK_ORIGINAL_CONFIG
+extra-access-tokens = github.com=fake-gh-token"
 
 run_update() {
   (cd "$test_repo" && PATH="$mock_bin:$PATH" \
+    NIX_CONFIG="$MOCK_ORIGINAL_CONFIG" \
     MOCK_NIX_LOG="$mock_log" REAL_NIX="$real_nix" \
     FAKE_UPDATED_LOCK="$FAKE_UPDATED_LOCK" \
     MOCK_UPDATE_STATUS="${MOCK_UPDATE_STATUS:-0}" \
@@ -73,6 +94,9 @@ run_update > "$test_root/changed-output" 2>&1 \
     cat "$test_root/changed-output" >&2
     fail "update command succeeds when inputs and switch succeed"
   }
+if grep -Fq 'fake-gh-token' "$test_root/changed-output"; then
+  fail "update output does not expose the GitHub token"
+fi
 grep -Fq 'nixpkgs' "$test_root/changed-output" \
   || fail "update output names the changed input"
 grep -Fq 'old-revision -> new-revision' "$test_root/changed-output" \
@@ -91,7 +115,9 @@ grep -Fq '[+] Home Manager switch' "$test_root/changed-output" \
 cp "$test_root/old-lock.json" "$test_repo/flake.lock"
 cp "$test_root/old-lock.json" "$test_root/unchanged-lock.json"
 : > "$mock_log"
-FAKE_UPDATED_LOCK="$test_root/unchanged-lock.json" run_update \
+MOCK_CONFIGURED_TOKENS='github.com=fake-configured-token gitlab.example=fake-existing-token' \
+  MOCK_EXPECTED_UPDATE_CONFIG="$MOCK_ORIGINAL_CONFIG" \
+  FAKE_UPDATED_LOCK="$test_root/unchanged-lock.json" run_update \
   > "$test_root/unchanged-output" 2>&1 \
   || fail "update command succeeds when no inputs change"
 grep -Fq '✔ Flake inputs' "$test_root/unchanged-output" \
@@ -102,7 +128,8 @@ grep -Fq '[+] Home Manager switch' "$test_root/unchanged-output" \
 cp "$test_root/old-lock.json" "$test_repo/flake.lock"
 : > "$mock_log"
 set +e
-MOCK_UPDATE_STATUS=23 run_update > "$test_root/update-failure-output" 2>&1
+MOCK_GH_STATUS=1 MOCK_EXPECTED_UPDATE_CONFIG="$MOCK_ORIGINAL_CONFIG" \
+  MOCK_UPDATE_STATUS=23 run_update > "$test_root/update-failure-output" 2>&1
 update_status=$?
 set -e
 [[ "$update_status" == 23 ]] || fail "update failure status is preserved"

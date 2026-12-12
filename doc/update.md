@@ -13,6 +13,11 @@ nix flake update --flake "path:$PWD"
 nix run "path:$PWD#switch"
 ```
 
+During the flake input update, the app uses Nix's configured GitHub token
+when available. Otherwise, it can use an existing `gh auth login` session for
+`github.com` to avoid GitHub's anonymous API rate limit. The app supplies that
+credential only to the lockfile update process.
+
 If you want to review lockfile changes before switching, run the steps manually:
 
 ```sh

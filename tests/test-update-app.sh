@@ -14,7 +14,13 @@ fail() {
   exit 1
 }
 
-mkdir -p "$mock_bin" "$test_repo"
+mkdir -p "$mock_bin" "$test_repo/scripts"
+cat > "$test_repo/scripts/update-signed-codex.sh" <<'MOCK'
+#!/usr/bin/env bash
+printf 'signed-codex-sync\n' >> "$MOCK_NIX_LOG"
+exit "${MOCK_SYNC_STATUS:-0}"
+MOCK
+chmod +x "$test_repo/scripts/update-signed-codex.sh"
 cat > "$test_root/old-lock.json" <<'LOCK'
 {"nodes":{"nixpkgs":{"locked":{"rev":"old-revision","narHash":"old-hash"}},"root":{"inputs":{"nixpkgs":"nixpkgs"}}},"root":"root","version":7}
 LOCK
@@ -63,6 +69,7 @@ run_update() {
     FAKE_UPDATED_LOCK="$FAKE_UPDATED_LOCK" \
     MOCK_UPDATE_STATUS="${MOCK_UPDATE_STATUS:-0}" \
     MOCK_SUMMARY_STATUS="${MOCK_SUMMARY_STATUS:-0}" \
+    MOCK_SYNC_STATUS="${MOCK_SYNC_STATUS:-0}" \
     MOCK_SWITCH_STATUS="${MOCK_SWITCH_STATUS:-0}" \
     bash "$repo_root/scripts/apps/update.sh")
 }
@@ -79,13 +86,15 @@ grep -Fq 'old-revision -> new-revision' "$test_root/changed-output" \
   || fail "update output shows old and new revisions"
 grep -Fq '[+] Home Manager switch' "$test_root/changed-output" \
   || fail "update output identifies the switch stage"
-[[ "$(wc -l < "$mock_log" | tr -d ' ')" == 3 ]] \
+[[ "$(wc -l < "$mock_log" | tr -d ' ')" == 4 ]] \
   || fail "update, summary, and switch run in order"
 [[ "$(sed -n '1p' "$mock_log")" == 'flake update' ]] \
   || fail "flake update runs first"
 [[ "$(sed -n '2p' "$mock_log")" == 'eval' ]] \
   || fail "lockfile summary runs after update"
-[[ "$(sed -n '3p' "$mock_log")" == 'run path:'*'#switch' ]] \
+[[ "$(sed -n '3p' "$mock_log")" == 'signed-codex-sync' ]] \
+  || fail "signed Codex metadata is updated before switching"
+[[ "$(sed -n '4p' "$mock_log")" == 'run path:'*'#switch' ]] \
   || fail "switch runs after the lockfile summary"
 
 cp "$test_root/old-lock.json" "$test_repo/flake.lock"
@@ -124,6 +133,16 @@ grep -Fq 'run `nix run .#switch` manually' "$test_root/summary-failure-output" \
   || fail "summary failure explains how to apply manually"
 [[ "$(wc -l < "$mock_log" | tr -d ' ')" == 2 ]] \
   || fail "failed summary does not switch"
+
+cp "$test_root/old-lock.json" "$test_repo/flake.lock"
+: > "$mock_log"
+set +e
+MOCK_SYNC_STATUS=21 run_update > "$test_root/sync-failure-output" 2>&1
+sync_status=$?
+set -e
+[[ "$sync_status" == 21 ]] || fail "signed Codex update failure is preserved"
+[[ "$(tail -n 1 "$mock_log")" == 'signed-codex-sync' ]] \
+  || fail "signed Codex update failure prevents switching"
 
 cp "$test_root/old-lock.json" "$test_repo/flake.lock"
 : > "$mock_log"

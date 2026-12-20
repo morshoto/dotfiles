@@ -71,4 +71,5 @@ else
   printf ' ✔ %-30s %s\n' 'Flake inputs' 'Up to date'
 fi
 
+bash "$PWD/scripts/update-signed-codex.sh"
 nix run "path:$PWD#switch" -- "$@"

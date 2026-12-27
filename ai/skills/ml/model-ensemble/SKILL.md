@@ -11,7 +11,8 @@ the strongest eligible single model under the same validation protocol.
 
 ## Align predictions
 
-Join by immutable sample or query ID and repeat. Verify unique coverage,
+Join by immutable sample ID and repeat. For one row per ranked item, use
+the query ID, item ID and repeat together. Verify unique coverage,
 label identity, class ordering, units and finite values. Check probability
 ranges and normalization where applicable. Preserve query boundaries for
 ranking. Resolve missing predictions explicitly before comparing candidates.

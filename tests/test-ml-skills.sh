@@ -25,21 +25,19 @@ done
 # Verify the short names, usable instructions and one-level discovery paths.
 for file in "$group"/*/SKILL.md; do
   name="$(basename "$(dirname "$file")")"
-  awk -v name="$name" '
-    NR == 1 { if ($0 != "---") exit 1; next }
-    !closed && $0 == "---" { closed = 1; next }
-    !closed && /^name: / { names++; valid = ($0 == "name: " name) }
-    !closed && /^description: [^[:space:]]/ { descriptions++ }
-    closed && /[^[:space:]]/ { body = 1 }
-    END { if (!(valid && names == 1 && descriptions == 1 && body)) exit 1 }
-  ' "$file" || fail "invalid skill manifest for $name"
+  NAME="$name" yq -e -f extract '
+    .name == strenv(NAME) and (.description | tag == "!!str") and (.description | test("[^[:space:]]"))
+  ' "$file" >/dev/null || fail "invalid skill manifest for $name"
+  awk '/^---$/ && !body { if (++markers == 2) body = 1; next }
+       body && /[^[:space:]]/ { found = 1 }
+       END { exit !found }' "$file" || fail "empty instructions for $name"
   [[ -L "$skills/$name" && "$(readlink "$skills/$name")" == "ml/$name" &&
     "$skills/$name/SKILL.md" -ef "$file" ]] || fail "broken discovery link for $name"
 done
 
 # Reject a new short name that shadows any other shared skill.
 for file in "$skills"/*/SKILL.md; do
-  name="$(sed -n '2,/^---$/s/^name: //p' "$file")"
+  name="$(yq -f extract '.name // ""' "$file")"
   if [[ -n "$name" && -f "$group/$name/SKILL.md" ]]; then
     [[ "$file" -ef "$group/$name/SKILL.md" ]] || fail "skill name collision for $name"
   fi

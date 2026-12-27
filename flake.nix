@@ -132,6 +132,7 @@
           git
           jq
           nix
+          yq-go
           zsh
         ];
         src = ./.;

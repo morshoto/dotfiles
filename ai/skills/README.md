@@ -5,6 +5,14 @@ Manager symlinks this directory to `~/.codex/skills`, `~/.claude/skills`, and
 `~/.gemini/config/skills` using out-of-store links, so edits in this repo apply
 directly.
 
+## Machine learning and data science
+
+[Browse the ML skills](ml/README.md) for validation, experiment design,
+model optimization, and analysis across platforms. Try
+`$hillclimb` for bounded optimization or `$experiment-review` to evaluate
+existing results. Edit the files under `ml/`. The short names in this
+directory are relative symlinks for clients that scan only one level.
+
 ## Shared workflow skills
 
 In Codex, type `$` followed by the skill name. For example, try

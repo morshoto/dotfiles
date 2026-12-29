@@ -24,11 +24,25 @@ let
     installPhase = builtins.readFile ../scripts/install-agent-browser.sh;
   };
 
+  gitstatus = pkgs.stdenvNoCC.mkDerivation rec {
+    pname = "gitstatus-simnalamburt";
+    version = "1.5.5+simnalamburt.17.g70a9b77";
+
+    src = pkgs.fetchurl {
+      url = "https://github.com/simnalamburt/homebrew-x/releases/download/gitstatus-${version}/gitstatus-${version}.arm64_sequoia.bottle.tar.gz";
+      hash = "sha256-FK4rEPgkVIWQE5W/Lw5DVkFLRxMD5Xl6KK3vF4iMn0Q=";
+    };
+
+    installPhase = builtins.readFile ../scripts/install-gitstatus.sh;
+    meta.platforms = [ "aarch64-darwin" ];
+  };
+
   packageList =
     (with pkgs; [
       git
       delta
       git-lfs
+      gitstatus
       codex
       curl
       nodejs_22
@@ -67,7 +81,7 @@ let
     ++ terraformPackages;
 in
 {
-  inherit packageList;
+  inherit gitstatus packageList;
 
   packageBundle = pkgs.buildEnv {
     name = "dotfiles-pkg";

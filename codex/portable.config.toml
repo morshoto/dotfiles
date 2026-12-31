@@ -1,10 +1,21 @@
 # Shared Codex settings. Keep host paths and app-managed state local.
-model = "gpt-6-luna"
-model_reasoning_effort = "xhigh"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "ultra"
 personality = "pragmatic"
 approvals_reviewer = "user"
 approval_policy = "never"
 sandbox_mode = "danger-full-access"
+
+[history]
+persistence = "none"
+
+[memories]
+generate_memories = false
+use_memories = false
+
+[agents]
+enabled = true
+max_concurrent_threads_per_session = 16
 
 [features]
 codex_git_commit = true

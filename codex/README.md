@@ -4,7 +4,7 @@ Codex configuration has separate portable, project, and local ownership:
 
 | File | Owner and purpose |
 | --- | --- |
-| `codex/portable.config.toml` | Tracked source for shared model, reasoning, personality, approval, sandbox, and feature preferences. |
+| `codex/portable.config.toml` | Tracked source for shared model, reasoning, history, memory, agent, personality, approval, sandbox, and feature preferences. |
 | `.codex/config.toml` | Project-level link to the portable source. Codex reads it only after this repository is trusted. |
 | `~/.codex/portable.config.toml` | Home Manager link to the same source, used when the CLI selects the `portable` profile. |
 | `codex/config.toml` | Ignored machine-local user config, linked to `~/.codex/config.toml`. Keep host paths, project trust, MCP commands, and app-managed settings here. |

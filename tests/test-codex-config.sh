@@ -21,9 +21,12 @@ nix eval --impure --raw --expr '
   let
     config = builtins.fromTOML (builtins.readFile ./codex/portable.config.toml);
     expectedTopLevel = [
+      "agents"
       "approval_policy"
       "approvals_reviewer"
       "features"
+      "history"
+      "memories"
       "model"
       "model_reasoning_effort"
       "personality"

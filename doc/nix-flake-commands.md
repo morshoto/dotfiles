@@ -16,6 +16,51 @@ the repository root.
 | `nix run "path:$PWD#check" -- --all-systems` | Run the flake checks for all supported systems through the app. |
 | `nix run "path:$PWD#build"` | Build the Home Manager generation without activating it. |
 
+## Disk usage and cleanup
+
+```sh
+nix run "path:$PWD#disk" -- help
+nix run "path:$PWD#disk" -- audit
+nix run "path:$PWD#disk" -- audit "$HOME/Engineering" /private/tmp
+nix run "path:$PWD#disk" -- clean --all
+nix run "path:$PWD#disk" -- clean worktrees "$HOME/Engineering/dotfiles"
+nix run "path:$PWD#disk" -- clean cache huggingface
+```
+
+The default audit scans ~/.cache, ~/Engineering, ~/Library and /private/tmp.
+Large scans can take several minutes. Shared blocks may inflate size estimates.
+The combined preview lists worktrees in the current repository. Use a separate command to
+review and remove inactive entries in /private/tmp.
+
+```sh
+nix run .#disk -- clean tmp
+nix run .#disk -- clean tmp --apply
+# Include linked worktrees from a trusted repository, with a one-hour cutoff
+nix run .#disk -- clean tmp --hours 1 --worktrees "$HOME/Engineering/framekit"
+nix run .#disk -- clean tmp --hours 1 --worktrees "$HOME/Engineering/framekit" --apply
+```
+
+The default cutoff is 24 hours. Each invocation scans again. Stop relevant jobs
+before applying because process checks are snapshots. The cleaner skips visible
+active paths, foreign-owned entries, recent files, read-only files, sockets and
+Git checkouts. It never follows symlinks. With `--worktrees REPO`, clean,
+unlocked linked worktrees under /private/tmp with a commit reachable from a
+branch, remote or tag can also be removed through Git. Git may discard ignored
+build products. The main checkout and branches are preserved. Review the preview
+before applying. Deletion bypasses Trash.
+
+Stop jobs using these caches before cleanup. Run `nix run .#disk -- clean --all --apply`
+to clear all three supported caches. This skips the temporary directory and
+worktree scans and preserves both categories.
+
+For one cache, add `--apply` to a named cache
+preview. For example, `nix run .#disk -- clean cache uv --apply` runs uv's
+cache cleaner on ~/.cache/uv. The other choices remove only the following
+subdirectories under ~/.cache, preserving credential files at the cache root.
+
+- `huggingface` removes datasets, hub, modules and xet.
+- `kagglehub` removes competitions, datasets and models.
+
 ## Apply configuration
 
 | Command | Purpose |

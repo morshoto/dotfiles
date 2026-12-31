@@ -21,8 +21,11 @@ for test_script in \
   "$src/tests/test-zsh-config.sh" \
   "$src/tests/test-nix-shell-scripts.sh" \
   "$src/tests/test-vscode-extensions.sh" \
+  "$src/tests/test-disk-app.sh" \
   "$src/tests/test-help-app.sh"; do
   bash "$test_script"
 done
+
+python3 -B "$src/tests/test-disk-tmp.py"
 
 touch "$out"

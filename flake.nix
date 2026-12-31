@@ -132,6 +132,7 @@
           git
           jq
           nix
+          python3
           yq-go
           zsh
         ];

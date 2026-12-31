@@ -14,6 +14,7 @@ let
     build = "Build the Home Manager configuration for this repo";
     check = "Run flake checks for this repo";
     darwin-switch = "Apply the nix-darwin and Home Manager configuration";
+    disk = "Audit disk usage and clean caches or temporary files (use -- help for options)";
     export-vscode-extensions = "Review and add installed VS Code extensions to the manifest";
     fmt = "Format Nix files for this repo";
     help = "List available Nix flake commands";
@@ -66,6 +67,20 @@ in
     type = "app";
     program = toString (mkScript "check" ../scripts/apps/check.sh { });
     meta.description = appDescriptions.check;
+  };
+
+  disk = {
+    type = "app";
+    program = toString (
+      mkScript "disk" ../scripts/apps/disk.sh {
+        PYTHON_BIN = "${pkgs.python3}/bin/python3";
+        TMP_SCRIPT = toString (
+          pkgs.writeText "disk_tmp.py" (builtins.readFile ../scripts/apps/disk_tmp.py)
+        );
+        UV_BIN = "${pkgs.uv}/bin/uv";
+      }
+    );
+    meta.description = appDescriptions.disk;
   };
 
   export-vscode-extensions = {
